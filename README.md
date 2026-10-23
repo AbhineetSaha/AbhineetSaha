@@ -1,96 +1,37 @@
 # Abhineet Saha
 
-**Software Engineer** — full-stack & backend systems
+I build multi-tenant backends and the tools that keep tenants apart.
 
-B.Tech Computer Science & Engineering, VIT-AP (2022–2026) · West Bengal, India
+Backend & Platform Engineer · TypeScript · PostgreSQL · Next.js · tRPC · CI tooling
 
-[Portfolio](https://abhineetsaha.vercel.app) · [LinkedIn](https://linkedin.com/in/abhineetsaha/) · [LeetCode](https://leetcode.com/u/AbhineetSaha/) · [PyPI](https://pypi.org/project/pyxtrace/)
+Open to remote contract or full-time work.
 
-## About
+[Site](https://abhineetsaha.vercel.app) · [LinkedIn](https://linkedin.com/in/abhineetsaha/) · [PyPI](https://pypi.org/project/pyxtrace/)
 
-I build backend systems and developer tooling, mostly in TypeScript and Python. Most of my
-production work has been on multi-tenant platforms — migration engines, query performance, and
-the security and test coverage that keep them trustworthy.
-
-Recently I shipped route-binding migrations and API performance work at Profound, and I maintain
-[pyxTrace](https://github.com/AbhineetSaha/pyxTrace), an open-source Python runtime tracing
-toolkit published on PyPI.
+## Now
+- **[pyxTrace](https://github.com/AbhineetSaha/pyxTrace)**: a deterministic performance regression gate for Python CI.
+  It counts calls and lines executed instead of timing. 7 runs of unchanged code: 0.0% spread in counts, 3.1% in wall-clock.
+  `pyxtrace diff BASE HEAD` exits 1 on a regression and names the function that added the work.
+  [Why counting beats timing →](https://abhineetsaha.vercel.app/projects/pyxtrace/counting-instead-of-timing)
+- **tenantscope** (in progress): reads the SQL your test suite actually sends and flags queries on tenant
+  tables that have no tenant filter, with the call site. For app-layer isolation (Drizzle / Kysely / pg).
 
 ## Experience
+**Software Engineer (contract), Cooper Square Technologies (Profound)** · Remote · Jan–Aug 2026
 
-### Software Engineer, Independent Contractor
+ProfoundCMS, a multi-tenant headless CMS. Six-engineer team.
+- Removed N+1 queries and cross-tenant scans on PostgreSQL/tRPC endpoints with 1.8–6.5s p99, using indexes and batching.
+- Built a route-binding migration engine: destructive URL changes become a confidence-scored, reviewable workflow.
+- Wrote 34% of the test suite and the multi-tenant database scoping; fixed 2 SSRF, 1 XSS, 1 CVE.
+- Rebuilt the Media Library via blue-green migration; co-led the Sanity → ProfoundCMS migration (~48% of the integration layer).
 
-**Cooper Square Technologies Inc. (Profound)** · Remote, India · Jan 2026 – Aug 2026
+## Projects
+- [UniRGB](https://github.com/AbhineetSaha/UniRGB): one open-source Windows app for PC lighting. It talks to devices directly over HID,
+  without vendor software, and lists every device it can't control with the reason. It sends nothing to an AIO pump display
+  until you confirm it's your cooler, because other gadgets share the chip. Python standard library only, GPL-3.0.
 
-`PostgreSQL` `tRPC`
+## Stack
+TypeScript · Python · SQL / PL-pgSQL · Node.js · tRPC · FastAPI · React · Next.js (App Router, RSC) · PostgreSQL · Supabase · Redis · Vitest · GitHub Actions · Docker
 
-- **Route-binding migration engine** — turned destructive URL changes into a confidence-scored, reviewable workflow, preventing broken content bindings.
-- **API performance** — eliminated N+1 queries, added indexes and batching, and fixed cross-tenant scans across endpoints with 1.8–6.5s p99 latency.
-- **Reliability & security** — authored 34% of the test suite, implemented multi-tenant database scoping, and remediated 2 SSRF vulnerabilities, 1 XSS vector, and 1 CVE.
-- **Platform migrations** — rebuilt the Media Library with a blue-green migration and co-led the Sanity-to-ProfoundCMS migration, contributing ~48% of the CMS integration layer.
-
-## Featured Projects
-
-### [pyxTrace](https://github.com/AbhineetSaha/pyxTrace) · [PyPI](https://pypi.org/project/pyxtrace/)
-
-`Python` `Typer` `Streamlit` `GitHub Actions`
-
-Open-source Python runtime tracing and visualization toolkit.
-
-- Combines bytecode tracing, heap profiling, and OS syscall monitoring with real-time visualization
-- Pluggable Linux, macOS, Windows, and fallback backends for graceful cross-platform compatibility
-- Configurable tracing modes to balance profiling depth against runtime overhead
-- Automated PyPI releases via GitHub Actions, plus JSONL session recording with offline replay
-
-### [SafeRoute India](https://github.com/AbhineetSaha/SafeRoute-India)
-
-`FastAPI` `PostGIS` `LightGBM` `Redis` `React` `Docker`
-
-Accident-aware route scoring platform built on Indian government accident datasets.
-
-- Scores routes on a 0–100 safety scale, weighing severity, distance, recency, and time-of-day risk
-- PostGIS geospatial engine analyzes accident exposure along route corridors and identifies hotspots
-- LightGBM risk pipeline over 24 engineered features spanning severity, causal factors, temporal patterns, weather, and emergency infrastructure
-- 13 REST APIs for route scoring, hotspot analysis, departure-time optimization, risk forecasting, SOS context, and community incident reporting
-
-### [DocDrift](https://github.com/AbhineetSaha/DocDrift)
-
-`FastAPI` `Supabase` `Next.js`
-
-Document-grounded chat platform — upload PDFs, curate context, and get Gemini-powered answers.
-Split across [backend](https://github.com/AbhineetSaha/Backend) and
-[frontend](https://github.com/AbhineetSaha/Frontend) repositories.
-
-### [Scene Text Reading System](https://github.com/AbhineetSaha/End-to-End-text-reading-system-on-natural-scene-images)
-
-`Python` `Computer Vision`
-
-Capstone project: end-to-end text detection and recognition on natural scene images.
-
-## Technical Skills
-
-| Area | Technologies |
-| --- | --- |
-| Languages | TypeScript · Python · JavaScript · Java · SQL |
-| Backend | Node.js · Express.js · FastAPI · tRPC |
-| Frontend | React · Next.js · Tailwind CSS |
-| Databases | PostgreSQL · PostGIS · Redis · Supabase |
-| Tools | Git · GitHub Actions · Docker · Linux · Bun |
-
-## Certifications
-
-- Microsoft Certified: **Azure AI Engineer Associate**
-- Oracle Cloud Infrastructure 2025 Certified **AI Foundations Associate**
-
-## Leadership
-
-### Technical Lead — Mozilla Open Source Community, VIT-AP
-
-- Led a cross-functional team of 12+ members
-- Contributed to global open-source projects
-- Mentored juniors on GitHub workflows and software architecture
-
-### Finalist — Google Dev Sprint '25
-
-- Built and presented a scalable prototype under time constraints
-- Judged on technical execution, creativity, and design-led problem solving
+## Also
+B.Tech CSE, VIT-AP (2022–2026), CGPA 9.25 · Technical Lead, Mozilla Open Source Community VIT-AP (12+ members) · Finalist, Google Dev Sprint '25
